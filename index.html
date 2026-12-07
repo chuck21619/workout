@@ -23,94 +23,110 @@
             --accent: #30d158; --accent-text: #002b10; --plate: #d9d9de; --plate-text: #111; --bar: #555559; }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html { background: var(--bg); }
+
+  /* The page is one fixed screen: it never scrolls; content shrinks to fit instead. */
+  html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; background: var(--bg); }
   body {
-    margin: 0 auto; max-width: 560px; color: var(--text);
-    font: 17px/1.3 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-    padding: max(20px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
-    -webkit-user-select: none; user-select: none;
+    position: fixed; inset: 0; width: 100%; height: 100vh; height: 100dvh;
+    color: var(--text); font: 17px/1.3 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    -webkit-user-select: none; user-select: none; -webkit-text-size-adjust: 100%;
   }
-  header { display: flex; align-items: flex-end; justify-content: space-between; margin: 4px 2px 18px; }
-  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-  .eyebrow.now { color: var(--accent); }
-  h1 { font-size: 34px; line-height: 1.1; margin: 2px 0 0; letter-spacing: -.01em; }
-  h1 small { font-size: 17px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
-  .nav { display: flex; gap: 10px; }
+  #app {
+    height: 100%; width: 100%; max-width: 560px; margin: 0 auto; display: flex; flex-direction: column;
+    padding: max(clamp(8px, 2.5vh, 20px), env(safe-area-inset-top))
+             max(clamp(10px, 4vw, 18px), env(safe-area-inset-right))
+             max(clamp(8px, 2.5vh, 24px), env(safe-area-inset-bottom))
+             max(clamp(10px, 4vw, 18px), env(safe-area-inset-left));
+    gap: clamp(6px, 1.6vh, 14px);
+  }
+
+  header { flex: none; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin: 0 2px; min-width: 0; }
+  header > div:first-child { min-width: 0; }
+  .eyebrow { font-size: clamp(11px, 1.7vh, 13px); font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+             color: var(--muted); white-space: nowrap; display: flex; gap: 8px; align-items: center; }
+  .eyebrow .now, .eyebrow .done { color: var(--accent); }
+  .eyebrow button { border: 0; background: none; padding: 0; color: var(--accent); font: inherit; letter-spacing: inherit; text-transform: inherit; }
+  h1 { font-size: clamp(22px, 4.4vh, 34px); line-height: 1.1; margin: 2px 0 0; letter-spacing: -.01em; white-space: nowrap; }
+  h1 small { font-size: .5em; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .nav { display: flex; gap: 10px; flex: none; }
   .nav button {
-    width: 46px; height: 46px; border-radius: 23px; border: 0; background: var(--card);
+    width: clamp(36px, 5.6vh, 46px); height: clamp(36px, 5.6vh, 46px); border-radius: 50%; border: 0; background: var(--card);
     color: var(--text); display: grid; place-items: center; padding: 0;
   }
-  .nav button svg { width: 22px; height: 22px; }
+  .nav button svg { width: 50%; height: 50%; }
   .nav button:disabled { opacity: .25; }
   .nav button:active, .set:active, .pill:active { transform: scale(.96); }
 
-  .card { background: var(--card); border-radius: 20px; padding: 18px; margin-bottom: 14px; }
-  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .name { font-size: 22px; font-weight: 700; text-transform: capitalize; }
-  .scheme { color: var(--muted); font-size: 16px; font-weight: 500; margin-left: 6px; }
-  .weight { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .weight small { font-size: 15px; font-weight: 600; color: var(--muted); margin-left: 3px; }
+  /* Exercise cards share the leftover height; inside, sizes follow the card's height (cqh). */
+  .cards { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: clamp(6px, 1.6vh, 14px); }
+  .card {
+    flex: 1 1 0; min-height: 0; max-height: 360px; container-type: size; overflow: hidden;
+    background: var(--card); border-radius: clamp(14px, 2.4vh, 20px);
+  }
+  .card-in {
+    height: 100%; display: flex; flex-direction: column; justify-content: space-between;
+    padding: clamp(8px, 7cqh, 18px) clamp(12px, 5cqw, 18px); gap: clamp(4px, 4cqh, 14px);
+  }
+  .top { flex: none; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; min-width: 0; }
+  .name { font-size: clamp(15px, 9cqh, 22px); font-weight: 700; text-transform: capitalize; white-space: nowrap; }
+  .scheme { color: var(--muted); font-size: .72em; font-weight: 500; margin-left: 6px; }
+  .weight { font-size: clamp(18px, 12cqh, 30px); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .weight small { font-size: .5em; font-weight: 600; color: var(--muted); margin-left: 3px; }
 
-  .plates { display: flex; align-items: center; gap: 10px; margin: 14px 0 16px; min-height: 64px; }
-  .plates .label { font-size: 13px; color: var(--muted); width: 44px; line-height: 1.15; }
-  .rack { position: relative; display: flex; align-items: center; gap: 3px; padding-right: 26px; }
+  .plates { flex: 0 1 auto; height: clamp(20px, 26cqh, 64px); min-height: 0; display: flex; align-items: center; gap: 10px; }
+  .plates .label { font-size: clamp(10px, 5.5cqh, 13px); color: var(--muted); width: 3.4em; line-height: 1.15; flex: none; }
+  .rack { position: relative; height: 100%; display: flex; align-items: center; gap: 3px; padding-right: 26px; }
   .rack.bar::before { /* the bar sleeve */
-    content: ""; position: absolute; left: -8px; right: 0; top: 50%; height: 8px;
-    margin-top: -4px; border-radius: 4px; background: var(--bar);
+    content: ""; position: absolute; left: -8px; right: 0; top: 50%; height: 12%; min-height: 4px;
+    transform: translateY(-50%); border-radius: 4px; background: var(--bar);
   }
   .plate {
-    position: relative; min-width: 32px; padding: 0 4px; border-radius: 6px;
-    background: var(--plate); color: var(--plate-text);
-    display: grid; place-items: center; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums;
+    position: relative; min-width: 2.5em; padding: 0 .3em; border-radius: 6px; background: var(--plate); color: var(--plate-text);
+    display: grid; place-items: center; font-size: clamp(10px, 5.5cqh, 13px); font-weight: 700; font-variant-numeric: tabular-nums;
   }
-  .plate.empty { background: transparent; color: var(--muted); font-weight: 500; position: relative; }
+  .plate.empty { background: transparent; color: var(--muted); font-weight: 500; height: auto !important; }
 
-  .sets { display: grid; grid-template-columns: repeat(auto-fit, minmax(52px, 1fr)); gap: 10px; }
+  .sets { flex: 1 1 0; min-height: 0; max-height: 84px; display: grid; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: clamp(6px, 3cqh, 10px); }
   .set {
-    height: 66px; border: 0; border-radius: 16px; background: var(--tile); color: var(--text);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-    font-family: inherit; transition: background .15s, color .15s, transform .08s;
+    height: 100%; min-height: 0; border: 0; border-radius: clamp(10px, 6cqh, 16px); background: var(--tile); color: var(--text);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0;
+    font-family: inherit; transition: background .15s, color .15s, transform .08s; overflow: hidden;
   }
-  .set b { font-size: 22px; line-height: 1; }
-  .set span { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .set b { font-size: clamp(14px, 10cqh, 22px); line-height: 1; }
+  .set span { font-size: clamp(8px, 4.5cqh, 11px); font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
   .set.on { background: var(--accent); color: var(--accent-text); }
   .set.on span { color: var(--accent-text); opacity: .75; }
-  .set svg { width: 26px; height: 26px; }
+  .set svg { width: clamp(16px, 11cqh, 26px); height: clamp(16px, 11cqh, 26px); }
 
-  .cardio { display: flex; align-items: center; justify-content: space-between; }
-  .cardio .name { text-transform: none; }
+  .card.cardio { flex: none; height: clamp(48px, 9vh, 86px); max-height: none; }
+  .cardio .card-in { flex-direction: row; align-items: center; padding-top: 0; padding-bottom: 0; }
+  .cardio .name { text-transform: none; font-size: clamp(15px, 2.6vh, 22px); }
   .pill {
-    min-width: 110px; height: 50px; border: 0; border-radius: 25px; background: var(--tile);
-    color: var(--text); font-family: inherit; font-size: 17px; font-weight: 600; transition: background .15s, transform .08s;
+    min-width: 7em; height: clamp(34px, 62cqh, 50px); border: 0; border-radius: 999px; background: var(--tile);
+    color: var(--text); font-family: inherit; font-size: clamp(14px, 30cqh, 17px); font-weight: 600; transition: background .15s, transform .08s;
   }
   .pill.on { background: var(--accent); color: var(--accent-text); }
 
-  .banner { text-align: center; padding: 14px; border-radius: 16px; margin-bottom: 14px;
-            background: var(--accent); color: var(--accent-text); font-weight: 700; }
-  .link { display: block; width: 100%; padding: 14px; border: 0; border-radius: 16px; background: var(--card);
-          color: var(--accent); font-family: inherit; font-size: 16px; font-weight: 600; margin-bottom: 14px; }
-  .msg { text-align: center; color: var(--muted); margin-top: 38vh; }
+  .msg { margin: auto; color: var(--muted); }
   #toast {
     position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translateX(-50%);
-    background: #e5484d; color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 15px; display: none;
+    background: #e5484d; color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 15px; display: none; z-index: 10;
   }
 
   /* Status bar text is white, so give it a dark backing in light mode */
   .statusbar { position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top); background: #000; z-index: 5; }
   @media (prefers-color-scheme: dark) { .statusbar { display: none; } }
-  html, body { min-height: 100%; overscroll-behavior: none; }
-  .setup h1 { font-size: 28px; margin-bottom: 8px; }
+  .setup { margin: auto 0; }
+  .setup h1 { font-size: 28px; margin-bottom: 8px; white-space: normal; }
   .setup p { color: var(--muted); font-size: 15px; line-height: 1.4; }
   .setup input {
     width: 100%; padding: 14px; border-radius: 14px; border: 0; background: var(--tile); color: var(--text);
-    font-size: 15px; margin: 12px 0; -webkit-user-select: text; user-select: text;
+    font-size: 16px; margin: 12px 0; -webkit-user-select: text; user-select: text;
   }
   .setup button.go {
     width: 100%; height: 50px; border: 0; border-radius: 14px; background: var(--accent);
     color: var(--accent-text); font-family: inherit; font-size: 17px; font-weight: 700;
   }
-  .foot { text-align: center; margin-top: 22px; }
-  .foot button { border: 0; background: none; color: var(--muted); font-family: inherit; font-size: 13px; padding: 8px; }
 </style>
 </head>
 <body>
@@ -166,7 +182,7 @@ function refresh(keepPlace) {
     .catch(e => toast('Couldn’t load: ' + e.message));
 }
 
-function go(i) { if (i >= 0 && i < days.length) { cur = i; render(); window.scrollTo(0, 0); } }
+function go(i) { if (i >= 0 && i < days.length) { cur = i; render(); } }
 
 function render() {
   const app = document.getElementById('app');
@@ -175,29 +191,31 @@ function render() {
   const isUpNext = cur === upNext;
   const complete = day.items.every(it => it.boxes.every(b => b.checked));
 
+  let eyebrow = isUpNext ? '<span class="now">Today</span>'
+    : `<span>Row ${day.row}</span><button onclick="go(${upNext})">‹ Back to today</button>`;
+  if (complete) eyebrow += '<span class="done">· Done 💪</span>';
+
   let html = `
     <header>
       <div>
-        <div class="eyebrow ${isUpNext ? 'now' : ''}">${isUpNext ? 'Today' : 'Row ' + day.row}</div>
+        <div class="eyebrow">${eyebrow}</div>
         <h1>Workout ${cur + 1} <small>of ${days.length}</small></h1>
       </div>
       <div class="nav">
         <button onclick="go(${cur - 1})" ${cur > 0 ? '' : 'disabled'} aria-label="Previous">${LEFT}</button>
         <button onclick="go(${cur + 1})" ${cur < days.length - 1 ? '' : 'disabled'} aria-label="Next">${RIGHT}</button>
       </div>
-    </header>`;
-
-  if (complete) html += `<div class="banner">Workout complete 💪</div>`;
-  if (!isUpNext && upNext >= 0) html += `<button class="link" onclick="go(${upNext})">Back to today’s workout</button>`;
+    </header>
+    <div class="cards">`;
 
   day.items.forEach((it, i) => {
     if (it.cardio) {
       const b = it.boxes[0];
-      html += `<div class="card cardio"><span class="name">Cardio</span>
-        <button class="pill ${b.checked ? 'on' : ''}" onclick="toggle(${i},0)">${b.checked ? 'Done ✓' : 'Mark done'}</button></div>`;
+      html += `<div class="card cardio"><div class="card-in"><span class="name">Cardio</span>
+        <button class="pill ${b.checked ? 'on' : ''}" onclick="toggle(${i},0)">${b.checked ? 'Done ✓' : 'Mark done'}</button></div></div>`;
       return;
     }
-    html += `<div class="card">
+    html += `<div class="card"><div class="card-in">
       <div class="top">
         <div><span class="name">${esc(it.name)}</span><span class="scheme">${esc(it.scheme)}</span></div>
         <div class="weight">${esc(it.weight)}<small>lb</small></div>
@@ -208,8 +226,9 @@ function render() {
       html += `<button class="set ${b.checked ? 'on' : ''}" onclick="toggle(${i},${j})" aria-label="Set ${j + 1}">
         ${b.checked ? CHECK : `<b>${it.reps || ''}</b>`}<span>Set ${j + 1}</span></button>`;
     });
-    html += `</div></div>`;
+    html += `</div></div></div>`;
   });
+  html += `</div>`;
   app.innerHTML = html;
 }
 
@@ -239,14 +258,14 @@ function resetApi() {
 
 // Heavier plates are drawn taller, like on a real bar
 function plateHeight(p) {
-  return p >= 45 ? 62 : p >= 25 ? 52 : p >= 10 ? 42 : p >= 5 ? 36 : p >= 2.5 ? 30 : 26;
+  return p >= 45 ? 100 : p >= 25 ? 84 : p >= 10 ? 68 : p >= 5 ? 58 : p >= 2.5 ? 48 : 42;
 }
 
 function platesHtml(it) {
   if (!it.plates) return '';
   const label = it.perSide ? 'each<br>side' : 'add';
   const plates = it.plates.length
-    ? it.plates.map(p => `<div class="plate" style="height:${plateHeight(p)}px">${p}</div>`).join('')
+    ? it.plates.map(p => `<div class="plate" style="height:${plateHeight(p)}%">${p}</div>`).join('')
     : `<div class="plate empty">${it.perSide ? 'empty bar' : 'bodyweight'}</div>`;
   return `<div class="plates"><div class="label">${label}</div>
     <div class="rack ${it.perSide ? 'bar' : ''}">${plates}</div></div>`;
