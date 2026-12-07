@@ -122,9 +122,9 @@
 const CACHE_KEY = 'workout-cache-v1';
 const API_KEY = 'workout-api-url';
 
-// Your Apps Script "Web app URL" (ends in /exec). Set once on first launch;
-// can also be passed as #api=<url>. It's kept only on this phone.
-let API = localStorage.getItem(API_KEY) || '';
+// Your Apps Script "Web app URL" (ends in /exec).
+const DEFAULT_API = 'https://script.google.com/macros/s/AKfycbzVZgJ_RsKoX2PpArHtr8HwaF9CBypuydMNpJZEHFOUAmRT1E7soONaqH_6EmwgDmVCRw/exec';
+let API = localStorage.getItem(API_KEY) || DEFAULT_API;
 const fromHash = new URLSearchParams(location.hash.slice(1)).get('api');
 if (fromHash) { API = fromHash; localStorage.setItem(API_KEY, API); history.replaceState(null, '', location.pathname); }
 
@@ -210,7 +210,6 @@ function render() {
     });
     html += `</div></div>`;
   });
-  html += `<div class="foot"><button onclick="resetApi()">Change sheet link</button></div>`;
   app.innerHTML = html;
 }
 
